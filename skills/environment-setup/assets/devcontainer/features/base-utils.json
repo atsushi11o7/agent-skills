@@ -1,0 +1,6 @@
+{
+  "ghcr.io/atsushi11o7/devcontainer-features/base-utils:2": {
+    "locale": "C.UTF-8",
+    "timezone": "Asia/Tokyo"
+  }
+}

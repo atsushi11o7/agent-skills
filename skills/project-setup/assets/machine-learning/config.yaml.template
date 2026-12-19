@@ -1,0 +1,13 @@
+# configs/config.yaml の出発点（Hydra等で読む想定）。
+# 使う設定管理ツールやプロジェクトの実験内容に合わせて書き換える。
+
+seed: 0
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+training:
+  epochs: 10
+  batch_size: 32
+  learning_rate: 1e-3

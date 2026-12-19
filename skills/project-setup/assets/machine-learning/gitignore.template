@@ -1,0 +1,7 @@
+# Local datasets and experiment outputs
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+/experiments/*
+!/experiments/.gitkeep

@@ -1,0 +1,8 @@
+# <project-name>
+
+<description>
+
+## ディレクトリ構成
+
+- `<source-path>` にソースを置く。
+- `tests/` にテストを置く。

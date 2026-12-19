@@ -1,0 +1,9 @@
+# <project-name>
+
+<description>
+
+## 構成
+
+- 使用言語は <language>。
+- <package-structure>
+- ソースは `<source-path>`、テストは `<test-path>` に置く。

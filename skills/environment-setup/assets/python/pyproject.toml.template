@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "<package-name>"
+version = "0.1.0"
+description = "<description>"
+readme = "README.md"
+requires-python = ">=<python-version>"
+dependencies = [
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["<import-name>", "<import-name>.*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
