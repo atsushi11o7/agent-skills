@@ -7,7 +7,7 @@ ENV UV_LINK_MODE=copy \
     PATH=/opt/venv/bin:/root/.local/bin:${PATH}
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git build-essential \
+ && apt-get install -y --no-install-recommends ca-certificates curl build-essential \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace

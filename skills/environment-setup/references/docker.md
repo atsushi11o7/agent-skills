@@ -12,6 +12,11 @@
 - Docker単体での対話起動は `docker run --rm -it <image> bash`。データやツール設定をマウントする場合も /workspace 全体を隠さない。ソース変更後は再ビルドする。
 - 雛形の実行ユーザーはroot。既存の非root方針やホストの所有権に合わせる場合は、UID/GID、HOME、PATH、/opt/venvと作業先の所有権を揃える。uv管理Pythonは共有可能な場所（例 UV_PYTHON_INSTALL_DIR=/opt/python）に導入し、ユーザー用CLIは対象ユーザーでインストールする。USER、remoteUser、マウント先を揃え、実行ユーザーで同期と書き込みを確認する。
 
+## Gitの導入
+
+- Git経由の依存取得など、ビルド中にGitが必要なら、ベースイメージにGitがあるか確認する。なければ依存の同期より前にDockerfileのapt-get installに `git` を追加する。後から適用されるDev Container Featureには依存しない。
+- 開発時だけGitが必要なら、ベースイメージや選択済みのFeatureで導入されるか確認し、不足する場合のみ `git` を追加する。起動後に `git --version` で確認する。
+
 ## 既存のDockerfileと先頭部分を揃える
 
 1. ユーザーが提供した内容か指定したファイルだけを参照する。参照元は変更しない。ビルド引数や対象ステージが不明で判断に影響するときだけ、秘密値を除いた設定を確認する。.envの共有は求めない。
